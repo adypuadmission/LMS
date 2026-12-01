@@ -2,149 +2,154 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0b1230">
 <title>ADYPU Online — Learning Portal</title>
+<link rel="icon" href="assets/adypu-logo.png">
 <style>
   :root{
-    --brand:#0b5cff; --brand-2:#6d28d9; --brand-3:#00c2a8;
-    --bg:#f4f6fb; --panel:#ffffff; --ink:#0f1830; --muted:#5a6785;
-    --line:#e6ebf5; --ok:#16a34a; --warn:#f59e0b; --bad:#ef4444;
+    --brand:#0b5cff; --brand-2:#6d28d9; --brand-3:#00c2a8; --gold:#e3a008;
+    --bg:#eef1f8; --panel:#ffffff; --ink:#0f1830; --muted:#5a6785;
+    --line:#e5eaf4; --ok:#16a34a; --warn:#f59e0b; --bad:#ef4444;
     --ring:#0b5cff33; --shadow:0 18px 50px -20px rgba(15,24,48,.35);
-    --r:18px;
+    --r:18px; --sb:258px;
   }
   [data-theme="dark"]{
     --bg:#070b16; --panel:#0e1526; --ink:#eaf0ff; --muted:#93a0c0;
     --line:#1d2740; --shadow:0 24px 60px -24px rgba(0,0,0,.7); --ring:#3b82f655;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  button{font-family:inherit;cursor:pointer;border:none}
+  button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+  img{max-width:100%;display:block}
   .hidden{display:none!important}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
 
-  /* ---------- AURORA LOGIN ---------- */
-  #login{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;position:relative;overflow:hidden}
+  /* ---------- LOGIN ---------- */
+  #login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.05fr .95fr;position:relative;overflow:hidden}
   .aurora{position:absolute;inset:0;z-index:0;background:
      radial-gradient(45% 55% at 20% 20%,#6d28d9aa,transparent 60%),
      radial-gradient(40% 50% at 80% 25%,#0b5cffaa,transparent 60%),
      radial-gradient(50% 50% at 60% 90%,#00c2a8aa,transparent 60%),
-     linear-gradient(120deg,#0a1230,#10194a);
-     filter:saturate(1.1);animation:drift 16s ease-in-out infinite alternate}
+     linear-gradient(120deg,#0a1230,#10194a);animation:drift 16s ease-in-out infinite alternate}
   @keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.15) translate(-3%,-2%)}}
-  .lhero{position:relative;z-index:1;color:#fff;padding:7vh 6vw;display:flex;flex-direction:column;justify-content:space-between}
-  .brandrow{display:flex;align-items:center;gap:14px}
-  .logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#fff,#dbe6ff);display:grid;place-items:center;font-weight:900;color:#0b1e5a;font-size:22px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-  .brandrow h1{font-size:20px;margin:0;letter-spacing:.3px}
-  .brandrow p{margin:0;font-size:12px;opacity:.8}
-  .lhero .big{font-size:clamp(30px,4vw,54px);font-weight:800;line-height:1.05;margin:4vh 0 0;max-width:640px}
+  .lhero{position:relative;z-index:1;color:#fff;padding:6vh 5vw;display:flex;flex-direction:column;justify-content:space-between;gap:3vh}
+  .logochip{background:#fff;border-radius:14px;padding:12px 18px;display:inline-flex;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);width:max-content;max-width:88%}
+  .logochip img{height:46px;width:auto}
+  .lhero .big{font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.05;margin:0;max-width:640px}
   .lhero .big span{background:linear-gradient(90deg,#8ff,#aef);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lhero .sub{font-size:16px;opacity:.86;max-width:520px;margin-top:16px;line-height:1.6}
-  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
-  .lstats{display:flex;gap:30px;margin-top:5vh;flex-wrap:wrap}
-  .lstats div b{font-size:28px;display:block;font-weight:800}
-  .lstats div small{opacity:.8}
+  .lhero .sub{font-size:clamp(14px,1.4vw,16px);opacity:.88;max-width:520px;margin-top:14px;line-height:1.6}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
+  .lstats{display:flex;gap:28px;flex-wrap:wrap}
+  .lstats div b{font-size:clamp(22px,2.4vw,28px);display:block;font-weight:800}
+  .lstats div small{opacity:.8;font-size:12px}
 
-  .lpanel{position:relative;z-index:1;display:grid;place-items:center;padding:4vh 4vw}
-  .card{width:min(420px,92vw);background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:34px 30px;border:1px solid var(--line)}
-  .card h2{margin:0 0 4px;font-size:24px}
-  .card .muted{color:var(--muted);font-size:14px;margin-bottom:22px}
-  .roletabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg);padding:6px;border-radius:14px;margin-bottom:20px}
-  .roletabs button{padding:10px;border-radius:10px;background:transparent;color:var(--muted);font-weight:600;font-size:13px;transition:.2s}
+  .lpanel{position:relative;z-index:1;display:grid;place-items:center;padding:4vh 4vw;overflow-y:auto}
+  .card{width:min(430px,94vw);background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:30px 28px;border:1px solid var(--line)}
+  .cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card h2{margin:0 0 4px;font-size:23px}
+  .card .muted{color:var(--muted);font-size:14px}
+  .mlogo{display:none;margin-bottom:18px}
+  .mlogo img{height:40px;margin:0 auto}
+  .tgl{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
+  .roletabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin:20px 0}
+  .roletabs button{padding:10px 4px;border-radius:10px;background:transparent;color:var(--muted);font-weight:600;font-size:13px;transition:.2s}
   .roletabs button.active{background:var(--panel);color:var(--brand);box-shadow:0 4px 14px rgba(0,0,0,.08)}
   .field{margin-bottom:14px}
   .field label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
-  .field input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;outline:none;transition:.2s}
+  .field input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;outline:none;transition:.2s}
   .field input:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
-  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:4px 0 18px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:4px 0 18px;flex-wrap:wrap;gap:8px}
   .row a{color:var(--brand);font-weight:600}
   .btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 26px -8px var(--brand);transition:transform .15s}
   .btn:active{transform:scale(.98)}
   .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0}
   .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
   .sso{display:flex;gap:10px}
-  .sso button{flex:1;padding:12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+  .sso button{flex:1;padding:12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
   .sso button:hover{border-color:var(--brand)}
   .ms{width:16px;height:16px;display:inline-grid;grid-template-columns:1fr 1fr;gap:1px}
   .ms i{display:block}.ms i:nth-child(1){background:#f25022}.ms i:nth-child(2){background:#7fba00}.ms i:nth-child(3){background:#00a4ef}.ms i:nth-child(4){background:#ffb900}
-  .guest{width:100%;margin-top:10px;padding:11px;border-radius:12px;background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-weight:600;font-size:13px}
-  .hint{margin-top:16px;font-size:12px;color:var(--muted);background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.5}
-  .hint b{color:var(--ink)}
-  .toplft{position:absolute;top:18px;right:20px;z-index:3}
-  .tglt{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+  .hint{margin-top:16px;font-size:12px;color:var(--muted);background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.6}
+  .hint b{color:var(--ink)}.hint .lk{cursor:pointer;color:var(--brand);font-weight:600}
 
   /* ---------- APP SHELL ---------- */
   #app{min-height:100vh}
-  .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-  .side{background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
-  .side .brand{display:flex;gap:10px;align-items:center;margin-bottom:26px;padding:0 6px}
-  .side .brand .logo{width:40px;height:40px;font-size:16px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
-  .side .brand b{font-size:15px}.side .brand small{color:var(--muted);font-size:11px;display:block}
-  .nav{display:flex;flex-direction:column;gap:4px}
-  .nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:transparent;color:var(--muted);font-weight:600;font-size:14px;text-align:left;transition:.2s}
-  .nav button .ic{width:20px;text-align:center}
+  .shell{display:grid;grid-template-columns:var(--sb) 1fr;min-height:100vh}
+  .side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:60;transition:transform .3s}
+  .side .brand{display:flex;gap:10px;align-items:center;margin-bottom:22px;padding:4px 6px;background:#fff;border-radius:12px}
+  .side .brand img{height:34px;width:auto}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:transparent;color:var(--muted);font-weight:600;font-size:14px;text-align:left;transition:.2s;width:100%}
+  .nav button .ic{width:20px;text-align:center;font-size:16px}
   .nav button:hover{background:var(--bg);color:var(--ink)}
   .nav button.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 22px -10px var(--brand)}
-  .navsec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 8px 8px;opacity:.7}
-  .main{padding:22px 30px 60px;overflow-y:auto;max-height:100vh}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-  .search{flex:1;max-width:440px;position:relative}
+  .navsec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 8px 6px;opacity:.7}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(5,10,25,.5);z-index:55;backdrop-filter:blur(2px)}
+
+  .main{padding:20px 28px 90px;overflow-y:auto;max-height:100vh;min-width:0}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;position:sticky;top:0;z-index:40;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);padding:4px 0 8px}
+  .burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-size:20px;flex-shrink:0}
+  .search{flex:1;max-width:440px;position:relative;min-width:0}
   .search input{width:100%;padding:12px 14px 12px 42px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;outline:none}
   .search .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
-  .tbtns{display:flex;align-items:center;gap:10px}
-  .iconbtn{width:42px;height:42px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);display:grid;place-items:center;font-size:17px;position:relative}
+  .tbtns{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .iconbtn{width:42px;height:42px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);display:grid;place-items:center;font-size:17px;position:relative;flex-shrink:0}
   .iconbtn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;background:var(--bad);border-radius:50%;border:2px solid var(--panel)}
-  .avatar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);padding:6px 12px 6px 6px;border-radius:999px}
-  .avatar .pf{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand-3),var(--brand));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
-  .avatar b{font-size:13px}.avatar small{color:var(--muted);font-size:11px;display:block}
+  .avatar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);padding:5px 10px 5px 5px;border-radius:999px}
+  .avatar .pf{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand-3),var(--brand));color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .avatar .nm{min-width:0}.avatar b{font-size:13px;white-space:nowrap}.avatar small{color:var(--muted);font-size:11px;display:block;white-space:nowrap}
 
-  .hgreet{font-size:26px;font-weight:800;margin:0}
+  .hgreet{font-size:clamp(20px,3vw,26px);font-weight:800;margin:0}
   .hgreet span{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hsub{color:var(--muted);margin:4px 0 22px}
+  .hsub{color:var(--muted);margin:4px 0 20px;font-size:14px}
 
-  .grid{display:grid;gap:18px}
+  .grid{display:grid;gap:16px}
   .g4{grid-template-columns:repeat(4,1fr)}
   .g3{grid-template-columns:repeat(3,1fr)}
   .g2{grid-template-columns:2fr 1fr}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -24px rgba(15,24,48,.5)}
+  .g2e{grid-template-columns:1fr 1fr}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 30px -24px rgba(15,24,48,.5);min-width:0}
   .panel h3{margin:0 0 2px;font-size:16px}
-  .panel .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-  .panel .ph a{font-size:13px;color:var(--brand);font-weight:600}
+  .panel .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+  .panel .ph a{font-size:13px;color:var(--brand);font-weight:600;cursor:pointer}
 
-  .stat{position:relative;overflow:hidden}
-  .stat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:14px}
-  .stat b{font-size:30px;display:block;font-weight:800}
-  .stat small{color:var(--muted)}
-  .stat .tr{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;color:var(--ok)}
+  .stat{position:relative;overflow:hidden;cursor:default}
+  .stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:12px}
+  .stat b{font-size:clamp(22px,3vw,30px);display:block;font-weight:800;line-height:1.1}
+  .stat small{color:var(--muted);font-size:13px}
+  .stat .tr{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--ok)}
 
   .course{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);transition:transform .2s,box-shadow .2s;cursor:pointer}
   .course:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .course .cover{height:120px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}
+  .course .cover{height:112px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}
   .course .cover .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
   .course .cover b{font-size:15px;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.4)}
   .course .body{padding:14px}
   .course .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-bottom:10px}
   .prog{height:7px;border-radius:999px;background:var(--bg);overflow:hidden}
-  .prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-3))}
+  .prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-3));transition:width 1s}
   .course .pm{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
 
-  .ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:0 auto}
-  .ring::before{content:"";position:absolute;width:88px;height:88px;border-radius:50%;background:var(--panel)}
-  .ring b{position:relative;font-size:26px;font-weight:800}
+  .ring{--p:0;width:116px;height:116px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:0 auto;position:relative;transition:--p 1s}
+  .ring::before{content:"";position:absolute;width:84px;height:84px;border-radius:50%;background:var(--panel)}
+  .ring b{position:relative;font-size:25px;font-weight:800}
 
-  .list .li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .list .li{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--line)}
   .list .li:last-child{border-bottom:none}
   .li .badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
-  .li .tx{flex:1}.li .tx b{font-size:14px;display:block}.li .tx small{color:var(--muted);font-size:12px}
-  .li .rt{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+  .li .tx{flex:1;min-width:0}.li .tx b{font-size:14px;display:block}.li .tx small{color:var(--muted);font-size:12px}
 
   .ai{background:linear-gradient(135deg,#0b1437,#241a5e);color:#fff;border:none;position:relative;overflow:hidden}
   .ai::after{content:"";position:absolute;width:200px;height:200px;background:radial-gradient(circle,#6d28d9aa,transparent 70%);top:-60px;right:-40px}
   .ai h3{color:#fff}
-  .ai .chatbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;min-height:90px;font-size:14px;line-height:1.5;margin:12px 0}
+  .ai .chatbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;min-height:90px;font-size:14px;line-height:1.55;margin:12px 0;overflow-y:auto}
   .ai .qin{display:flex;gap:8px}
-  .ai .qin input{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px;color:#fff;outline:none}
+  .ai .qin input{flex:1;min-width:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px;color:#fff;outline:none}
   .ai .qin input::placeholder{color:#ffffff99}
   .ai .qin button{background:#fff;color:var(--brand-2);border-radius:10px;padding:0 16px;font-weight:700}
   .ai .sg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -155,39 +160,86 @@
   .streak i.on{background:linear-gradient(135deg,var(--warn),#fb923c);color:#fff}
 
   table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:12px 10px;font-size:13px;border-bottom:1px solid var(--line)}
+  .tw{overflow-x:auto}
+  th,td{text-align:left;padding:11px 10px;font-size:13px;border-bottom:1px solid var(--line);white-space:nowrap}
   th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   .pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block}
-  .pill.ok{background:#16a34a22;color:var(--ok)}.pill.wa{background:#f59e0b22;color:#b45309}.pill.bd{background:#ef444422;color:var(--bad)}.pill.in{background:#0b5cff22;color:var(--brand)}
+  .pill.ok{background:#16a34a22;color:var(--ok)}.pill.wa{background:#f59e0b22;color:#b45309}.pill.bd{background:#ef444422;color:var(--bad)}.pill.in{background:#0b5cff22;color:var(--brand);cursor:pointer}
 
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .cal .d{aspect-ratio:1;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:13px;position:relative;color:var(--muted)}
+  /* interactive charts */
+  .chart{width:100%;overflow:visible}
+  .bar{cursor:pointer;transition:opacity .2s}
+  .bar:hover{opacity:.78}
+  .tip{position:fixed;background:#0f1830;color:#fff;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .15s;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dotpt{cursor:pointer;transition:r .15s}.dotpt:hover{r:7}
+
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal .d{aspect-ratio:1;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:12px;position:relative;color:var(--muted);cursor:pointer}
   .cal .d.today{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700}
-  .cal .d.has::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--brand-3)}
+  .cal .d.has::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--brand-3)}
   .cal .dh{font-size:11px;color:var(--muted);text-align:center;font-weight:700;padding-bottom:4px}
 
-  .view{display:none;animation:fade .4s}
-  .view.active{display:block}
+  .view{animation:fade .4s}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .announce{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--bg);margin-bottom:10px;border-left:3px solid var(--brand)}
+  .announce{display:flex;gap:12px;padding:13px;border-radius:14px;background:var(--bg);margin-bottom:10px;border-left:3px solid var(--brand)}
   .announce .av{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;display:grid;place-items:center;font-weight:700;flex-shrink:0}
   .announce b{font-size:14px}.announce p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
   .announce small{color:var(--muted);font-size:11px}
 
-  .badgewall{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
-  .ach{text-align:center;padding:16px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-  .ach .em{font-size:30px}.ach b{font-size:12px;display:block;margin-top:6px}.ach small{font-size:10px;color:var(--muted)}
+  .badgewall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+  .ach{text-align:center;padding:16px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:transform .2s}
+  .ach:hover{transform:translateY(-3px)}
+  .ach .em{font-size:28px}.ach b{font-size:12px;display:block;margin-top:6px}.ach small{font-size:10px;color:var(--muted)}
   .ach.lock{opacity:.4;filter:grayscale(1)}
 
-  .fab{position:fixed;bottom:26px;right:26px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 16px 36px -10px var(--brand);z-index:40}
+  .seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:4px;gap:4px}
+  .seg button{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);background:transparent}
+  .seg button.on{background:var(--panel);color:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 
-  @media(max-width:980px){
-    #login{grid-template-columns:1fr}.lhero{display:none}
-    .shell{grid-template-columns:1fr}.side{display:none}
-    .g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
-    .main{max-height:none}
+  .lb .rk{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .lb .rk.g{background:linear-gradient(135deg,#fde047,#f59e0b);color:#78350f}
+  .lb .rk.s{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1f2937}
+  .lb .rk.b{background:linear-gradient(135deg,#fbbf77,#d97706);color:#fff}
+  .lb .rk.n{background:var(--bg);color:var(--muted)}
+
+  .fab{position:fixed;bottom:84px;right:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:23px;display:grid;place-items:center;box-shadow:0 16px 36px -10px var(--brand);z-index:45}
+
+  .botnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:50;padding:6px 4px env(safe-area-inset-bottom);grid-auto-flow:column;justify-content:space-around}
+  .botnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);font-size:10px;font-weight:600;padding:6px 4px;flex:1}
+  .botnav button .ic{font-size:19px}
+  .botnav button.active{color:var(--brand)}
+
+  /* ------- RESPONSIVE ------- */
+  @media(max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:1024px){
+    :root{--sb:0px}
+    .side{position:fixed;left:0;top:0;width:260px;transform:translateX(-100%);box-shadow:var(--shadow)}
+    .side.open{transform:none}
+    .scrim.open{display:block}
+    .shell{grid-template-columns:1fr}
+    .burger{display:grid}
+    .g2,.g2e{grid-template-columns:1fr}
+    .main{padding:16px 18px 96px;max-height:none}
+    .botnav{display:grid}
+    .fab{bottom:78px}
   }
+  @media(max-width:860px){
+    #login{grid-template-columns:1fr}.lhero{display:none}
+    .lpanel{align-items:flex-start;padding:5vh 5vw}
+    .mlogo{display:block}
+    .card{box-shadow:none;border:none;padding:8px 2px}
+  }
+  @media(max-width:560px){
+    .g4{grid-template-columns:1fr 1fr;gap:12px}.g3{grid-template-columns:1fr}
+    .grid{gap:12px}.panel{padding:15px}
+    .avatar .nm{display:none}
+    .hsub{margin-bottom:16px}
+  }
+  @media(min-width:1600px){.main{padding-left:48px;padding-right:48px}}
 </style>
 </head>
 <body>
@@ -195,53 +247,49 @@
 <!-- ================= LOGIN ================= -->
 <section id="login">
   <div class="aurora"></div>
-  <div class="toplft"><button class="tglt" onclick="toggleTheme()">◐ Theme</button></div>
   <div class="lhero">
-    <div class="brandrow">
-      <div class="logo">AD</div>
-      <div><h1>ADYPU Online</h1><p>Ajeenkya D Y Patil University · e-Content Platform</p></div>
-    </div>
+    <div class="logochip"><img src="assets/adypu-logo.png" alt="Ajeenkya D Y Patil University"></div>
     <div>
-      <div class="big">Learn without limits.<br><span>Your campus, now online.</span></div>
-      <div class="sub">A next-generation learning experience for ADYPU students, faculty and administrators — courses, live classes, assessments, an AI study companion and real-time progress, all in one place.</div>
+      <h1 class="big">Learn without limits.<br><span>Your campus, now online.</span></h1>
+      <div class="sub">A next-generation learning experience for ADYPU students, faculty and administrators — courses, live classes, assessments, an AI study companion and real-time analytics, all in one place.</div>
       <div class="chips">
-        <span class="chip">🎓 UGC Recognised</span>
-        <span class="chip">🏅 NAAC Accredited</span>
-        <span class="chip">🤖 AI-Powered Learning</span>
-        <span class="chip">📱 Learn Anywhere</span>
-      </div>
-      <div class="lstats">
-        <div><b>120+</b><small>Live Courses</small></div>
-        <div><b>18,000+</b><small>Learners</small></div>
-        <div><b>450+</b><small>Faculty</small></div>
-        <div><b>96%</b><small>Completion</small></div>
+        <span class="chip">🎓 UGC Recognised</span><span class="chip">🏅 NAAC Accredited</span>
+        <span class="chip">🤖 AI-Powered</span><span class="chip">📱 Learn Anywhere</span>
       </div>
     </div>
-    <p style="opacity:.6;font-size:12px">© 2026 Ajeenkya D Y Patil University, Pune. All rights reserved.</p>
+    <div class="lstats">
+      <div><b>120+</b><small>Live Courses</small></div>
+      <div><b>18,000+</b><small>Learners</small></div>
+      <div><b>450+</b><small>Faculty</small></div>
+      <div><b>96%</b><small>Completion</small></div>
+    </div>
   </div>
 
   <div class="lpanel">
     <div class="card">
-      <h2>Welcome back 👋</h2>
-      <div class="muted">Log in to Ajeenkya D Y Patil University</div>
+      <div class="mlogo"><img src="assets/adypu-logo.png" alt="ADYPU"></div>
+      <div class="cardhead">
+        <div><h2>Welcome back 👋</h2><div class="muted">Log in to Ajeenkya D Y Patil University</div></div>
+        <button class="tgl" onclick="toggleTheme()">◐ Theme</button>
+      </div>
       <div class="roletabs">
         <button class="active" data-role="student" onclick="setRole('student',this)">Student</button>
         <button data-role="faculty" onclick="setRole('faculty',this)">Faculty</button>
         <button data-role="admin" onclick="setRole('admin',this)">Admin</button>
       </div>
-      <div class="field"><label>Username</label><input id="u" placeholder="e.g. student"></div>
-      <div class="field"><label>Password</label><input id="p" type="password" placeholder="••••••••"></div>
-      <div class="row"><label><input type="checkbox" checked> Remember me</label><a href="#" onclick="alert('Password reset link would be emailed to your registered ID.');return false">Lost password?</a></div>
+      <div class="field"><label>Username</label><input id="u" autocomplete="username" placeholder="e.g. student"></div>
+      <div class="field"><label>Password</label><input id="p" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <div class="row"><label><input type="checkbox" checked> Remember me</label><a onclick="alert('A password reset link would be emailed to your registered ID.')">Lost password?</a></div>
       <button class="btn" onclick="doLogin()">Log in →</button>
       <div class="divider">or continue with</div>
       <div class="sso">
         <button onclick="ssoLogin()"><span class="ms"><i></i><i></i><i></i><i></i></span> Microsoft</button>
         <button onclick="guestLogin()">👤 Guest access</button>
       </div>
-      <div class="hint">🔑 <b>Demo accounts</b> — one-click fill below, or just press Log in. <br>
-        <span style="cursor:pointer;color:var(--brand)" onclick="fill('student')">student / student</span> ·
-        <span style="cursor:pointer;color:var(--brand)" onclick="fill('faculty')">faculty / faculty</span> ·
-        <span style="cursor:pointer;color:var(--brand)" onclick="fill('admin')">admin / admin</span>
+      <div class="hint">🔑 <b>Demo accounts</b> — tap to fill, or just press Log in.<br>
+        <span class="lk" onclick="fill('student')">student</span> ·
+        <span class="lk" onclick="fill('faculty')">faculty</span> ·
+        <span class="lk" onclick="fill('admin')">admin</span>
       </div>
     </div>
   </div>
@@ -249,38 +297,40 @@
 
 <!-- ================= APP ================= -->
 <section id="app" class="hidden">
+  <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
   <div class="shell">
-    <aside class="side">
-      <div class="brand"><div class="logo">AD</div><div><b>ADYPU Online</b><small>e-Content Platform</small></div></div>
+    <aside class="side" id="side">
+      <div class="brand"><img src="assets/adypu-logo.png" alt="ADYPU Online"></div>
       <div class="nav" id="nav"></div>
     </aside>
     <div class="main">
       <div class="topbar">
+        <button class="burger" onclick="toggleSide(true)">☰</button>
         <div class="search"><span class="mag">🔍</span><input placeholder="Search courses, lessons, people…"></div>
         <div class="tbtns">
           <button class="iconbtn" onclick="toggleTheme()">◐</button>
-          <button class="iconbtn" onclick="alert('You have 3 new notifications:\n• Assignment due: DBMS Lab\n• New grade posted: AI Ethics\n• Live class in 20 min')">🔔<span class="dot"></span></button>
-          <div class="avatar"><div class="pf" id="pf">S</div><div><b id="uname">Student</b><small id="urole">Learner</small></div>
-            <button class="iconbtn" style="width:32px;height:32px;border:none;background:transparent" onclick="logout()" title="Log out">⎋</button>
+          <button class="iconbtn" onclick="alert('🔔 3 new notifications:\n• Assignment due: DBMS Lab\n• New grade posted: AI Ethics\n• Live class in 20 min')">🔔<span class="dot"></span></button>
+          <div class="avatar"><div class="pf" id="pf">S</div><div class="nm"><b id="uname">Student</b><small id="urole">Learner</small></div>
+            <button class="iconbtn" style="width:30px;height:30px;border:none;background:transparent" onclick="logout()" title="Log out">⎋</button>
           </div>
         </div>
       </div>
-      <div id="views"></div>
+      <div id="views" class="view"></div>
     </div>
   </div>
   <button class="fab" onclick="goView('assistant')" title="AI Assistant">✨</button>
+  <nav class="botnav" id="botnav"></nav>
 </section>
 
-<script>
-/* ---------------- THEME ---------------- */
-function toggleTheme(){
-  const h=document.documentElement;
-  h.setAttribute('data-theme', h.getAttribute('data-theme')==='dark'?'light':'dark');
-  try{localStorage.setItem('adypu_theme',h.getAttribute('data-theme'))}catch(e){}
-}
-try{const t=localStorage.getItem('adypu_theme'); if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+<div class="tip" id="tip"></div>
 
-/* ---------------- AUTH (demo, front-end only) ---------------- */
+<script>
+/* ---------------- THEME + NAV ---------------- */
+function toggleTheme(){const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');try{localStorage.setItem('adypu_theme',h.getAttribute('data-theme'))}catch(e){}}
+try{const t=localStorage.getItem('adypu_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+function toggleSide(open){document.getElementById('side').classList.toggle('open',open);document.getElementById('scrim').classList.toggle('open',open);}
+
+/* ---------------- AUTH (demo, front-end) ---------------- */
 let ROLE='student';
 const USERS={student:'student',faculty:'faculty',admin:'admin'};
 const PROFILE={
@@ -289,61 +339,53 @@ const PROFILE={
   admin:{name:'Control Centre',role:'Administrator',init:'AD'}
 };
 function setRole(r,el){ROLE=r;document.querySelectorAll('.roletabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');fill(r);}
-function fill(r){ROLE=r;document.getElementById('u').value=r;document.getElementById('p').value=USERS[r];
-  document.querySelectorAll('.roletabs button').forEach(b=>b.classList.toggle('active',b.dataset.role===r));}
-function doLogin(){
-  const u=document.getElementById('u').value.trim()||ROLE;
-  const p=document.getElementById('p').value.trim();
-  const r=USERS[u]!==undefined?u:ROLE;
-  if(p && USERS[r]!==p && p!==''){ /* accept any for demo but hint */ }
-  enter(r);
-}
-function ssoLogin(){ setTimeout(()=>enter(ROLE),400); }
-function guestLogin(){ enter('student',true); }
+function fill(r){ROLE=r;document.getElementById('u').value=r;document.getElementById('p').value=USERS[r];document.querySelectorAll('.roletabs button').forEach(b=>b.classList.toggle('active',b.dataset.role===r));}
+function doLogin(){const u=document.getElementById('u').value.trim()||ROLE;const r=USERS[u]!==undefined?u:ROLE;enter(r);}
+function ssoLogin(){setTimeout(()=>enter(ROLE),350);}
+function guestLogin(){enter('student',true);}
 function enter(r,guest){
-  ROLE=r;
-  const pr=guest?{name:'Guest User',role:'Guest access',init:'G'}:PROFILE[r];
+  ROLE=r;const pr=guest?{name:'Guest User',role:'Guest access',init:'G'}:PROFILE[r];
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('uname').textContent=pr.name;
   document.getElementById('urole').textContent=pr.role;
   document.getElementById('pf').textContent=pr.init;
-  buildNav(r); goView('dashboard');
-  window.scrollTo(0,0);
+  buildNav(r);goView('dashboard');window.scrollTo(0,0);
 }
 function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');}
 
-/* ---------------- NAV per role ---------------- */
 const NAV={
-  student:[['dashboard','🏠','Dashboard','MAIN'],['courses','📚','My Courses'],['live','🎥','Live Classes'],
-    ['assignments','📝','Assignments'],['grades','📊','Grades'],['assistant','✨','AI Assistant','TOOLS'],
+  student:[['dashboard','🏠','Dashboard','MAIN'],['courses','📚','My Courses'],['results','📊','Results & Analytics'],
+    ['live','🎥','Live Classes'],['assignments','📝','Assignments'],['assistant','✨','AI Assistant','TOOLS'],
     ['calendar','🗓️','Calendar'],['achievements','🏆','Achievements'],['resources','📁','Resources']],
-  faculty:[['dashboard','🏠','Dashboard','MAIN'],['courses','📚','My Courses'],['live','🎥','Live Classes'],
-    ['assignments','📝','Grade Centre'],['students','👥','Students'],['analytics','📈','Analytics','TOOLS'],
+  faculty:[['dashboard','🏠','Dashboard','MAIN'],['courses','📚','My Courses'],['analytics','📈','Class Analytics'],
+    ['live','🎥','Live Classes'],['assignments','📝','Grade Centre'],['students','👥','Students','TOOLS'],
     ['assistant','✨','AI Assistant'],['calendar','🗓️','Calendar'],['resources','📁','Content Library']],
-  admin:[['dashboard','🏠','Overview','MAIN'],['analytics','📈','Analytics'],['students','👥','Users'],
-    ['courses','📚','Course Catalog'],['reports','📋','Reports','MANAGE'],['settings','⚙️','Settings']]
+  admin:[['dashboard','🏠','Overview','MAIN'],['analytics','📈','Analytics'],['results','📊','Outcomes'],
+    ['students','👥','Users'],['courses','📚','Catalog'],['reports','📋','Reports','MANAGE'],['settings','⚙️','Settings']]
 };
 function buildNav(r){
   const n=document.getElementById('nav');n.innerHTML='';
-  NAV[r].forEach(item=>{
-    const[id,ic,label,sec]=item;
+  NAV[r].forEach(it=>{const[id,ic,label,sec]=it;
     if(sec){const h=document.createElement('div');h.className='navsec';h.textContent=sec;n.appendChild(h);}
-    const b=document.createElement('button');b.dataset.view=id;
-    b.innerHTML=`<span class="ic">${ic}</span> ${label}`;
-    b.onclick=()=>goView(id);n.appendChild(b);
-  });
+    const b=document.createElement('button');b.dataset.view=id;b.innerHTML=`<span class="ic">${ic}</span> ${label}`;
+    b.onclick=()=>{goView(id);toggleSide(false);};n.appendChild(b);});
+  const bn=document.getElementById('botnav');bn.innerHTML='';
+  const quick=NAV[r].filter(x=>x[0]!=='assistant').slice(0,4).concat([['assistant','✨','AI']]);
+  quick.forEach(it=>{const[id,ic,label]=it;const b=document.createElement('button');b.dataset.bv=id;
+    b.innerHTML=`<span class="ic">${ic}</span>${label.split(' ')[0]}`;b.onclick=()=>goView(id);bn.appendChild(b);});
 }
 
-/* ---------------- VIEWS ---------------- */
+/* ---------------- ROUTER ---------------- */
 function goView(id){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  document.querySelectorAll('#botnav button').forEach(b=>b.classList.toggle('active',b.dataset.bv===id));
   document.getElementById('views').innerHTML=(VIEWS[id]||VIEWS.dashboard)();
-  document.querySelectorAll('.ring').forEach(r=>{});
-  window.scrollTo(0,0);
+  requestAnimationFrame(animate);window.scrollTo(0,0);
 }
 function greet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
 
+/* ---------------- DATA ---------------- */
 const COURSES=[
   {t:'Data Structures & Algorithms',c:'linear-gradient(135deg,#0b5cff,#6d28d9)',tag:'CSE',p:72,les:'36 lessons',fac:'Dr. A. Kathole'},
   {t:'Artificial Intelligence & ML',c:'linear-gradient(135deg,#00c2a8,#0b5cff)',tag:'AI',p:45,les:'28 lessons',fac:'Dr. P. Kumbharkar'},
@@ -355,63 +397,137 @@ const COURSES=[
 function courseCard(x){return `<div class="course" onclick="goView('courses')">
   <div class="cover" style="background:${x.c}"><span class="tag">${x.tag}</span><b>${x.t}</b></div>
   <div class="body"><div class="meta">👨‍🏫 ${x.fac} · ${x.les}</div>
-  <div class="prog"><i style="width:${x.p}%"></i></div>
+  <div class="prog"><i data-w="${x.p}" style="width:0"></i></div>
   <div class="pm"><span>${x.p}% complete</span><span>Continue →</span></div></div></div>`;}
 
+/* ---------------- CHART HELPERS (interactive SVG) ---------------- */
+function tip(e,html){const t=document.getElementById('tip');if(html){t.innerHTML=html;t.style.opacity=1;t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY-10)+'px';}else{t.style.opacity=0;}}
+function lineChart(data,labels,color,unit){
+  const W=520,H=190,pad=30,mx=Math.max(...data)*1.15,n=data.length;
+  const X=i=>pad+(i*(W-pad*2)/(n-1)), Y=v=>H-pad-(v/mx*(H-pad*1.4));
+  const pts=data.map((v,i)=>[X(i),Y(v)]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=`M${X(0)} ${H-pad} `+pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+` L${X(n-1)} ${H-pad} Z`;
+  const grid=[0,.25,.5,.75,1].map(g=>`<line x1="${pad}" x2="${W-pad}" y1="${pad+g*(H-pad*1.4)}" y2="${pad+g*(H-pad*1.4)}" stroke="var(--line)" stroke-width="1"/>`).join('');
+  const dots=pts.map((p,i)=>`<circle class="dotpt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${color}" stroke="var(--panel)" stroke-width="2" onmousemove="tip(event,'${labels[i]}: <b>${data[i]}${unit||''}</b>')" onmouseleave="tip()"/>`).join('');
+  const lbls=labels.map((l,i)=>`<text x="${X(i)}" y="${H-8}" font-size="11" fill="var(--muted)" text-anchor="middle">${l}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#lg)"/><path d="${path}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${lbls}</svg>`;
+}
+function barChart(data,labels,unit){
+  const W=520,H=190,pad=30,mx=Math.max(...data)*1.15,n=data.length,bw=(W-pad*2)/n*.56;
+  const Y=v=>H-pad-(v/mx*(H-pad*1.4));
+  const grid=[0,.5,1].map(g=>`<line x1="${pad}" x2="${W-pad}" y1="${pad+g*(H-pad*1.4)}" y2="${pad+g*(H-pad*1.4)}" stroke="var(--line)"/>`).join('');
+  const bars=data.map((v,i)=>{const x=pad+(i+.5)*(W-pad*2)/n-bw/2,y=Y(v),h=H-pad-y;
+    return `<rect class="bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="url(#bg)" onmousemove="tip(event,'${labels[i]}: <b>${v}${unit||''}</b>')" onmouseleave="tip()"/><text x="${(x+bw/2).toFixed(1)}" y="${H-8}" font-size="11" fill="var(--muted)" text-anchor="middle">${labels[i]}</text>`;}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/></linearGradient></defs>${grid}${bars}</svg>`;
+}
+function donut(segs){ // segs:[{v,c,l}]
+  const tot=segs.reduce((a,s)=>a+s.v,0);let acc=0;const R=52,C=2*Math.PI*R;
+  const arcs=segs.map(s=>{const len=s.v/tot*C;const el=`<circle r="${R}" cx="80" cy="80" fill="none" stroke="${s.c}" stroke-width="22" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 80 80)" onmousemove="tip(event,'${s.l}: <b>${s.v}</b> (${Math.round(s.v/tot*100)}%)')" onmouseleave="tip()" style="cursor:pointer"/>`;acc+=len;return el;}).join('');
+  return `<svg viewBox="0 0 160 160" style="width:160px;height:160px">${arcs}<text x="80" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${tot}</text><text x="80" y="95" text-anchor="middle" font-size="11" fill="var(--muted)">total</text></svg>`;
+}
+function radar(vals,labels){ // 6 axes
+  const cx=110,cy=105,R=80,n=vals.length;
+  const pt=(i,r)=>[cx+Math.sin(i/n*2*Math.PI)*r,cy-Math.cos(i/n*2*Math.PI)*r];
+  const rings=[.33,.66,1].map(g=>`<polygon points="${vals.map((_,i)=>pt(i,R*g).map(p=>p.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`).join('');
+  const axes=vals.map((_,i)=>{const p=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="var(--line)"/>`;}).join('');
+  const poly=`<polygon points="${vals.map((v,i)=>pt(i,R*v/100).map(p=>p.toFixed(1)).join(',')).join(' ')}" fill="var(--brand)" fill-opacity=".25" stroke="var(--brand)" stroke-width="2"/>`;
+  const dots=vals.map((v,i)=>{const p=pt(i,R*v/100);return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="var(--brand)" onmousemove="tip(event,'${labels[i]}: <b>${v}%</b>')" onmouseleave="tip()" style="cursor:pointer"/>`;}).join('');
+  const lbl=labels.map((l,i)=>{const p=pt(i,R+16);return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" font-size="10" fill="var(--muted)" text-anchor="middle" dominant-baseline="middle">${l}</text>`;}).join('');
+  return `<svg viewBox="0 0 220 210" style="width:100%;max-width:280px;margin:0 auto;display:block">${rings}${axes}${poly}${dots}${lbl}</svg>`;
+}
+
+/* ---------------- VIEWS ---------------- */
 const VIEWS={
   dashboard(){
-    const p=PROFILE[ROLE]||{name:'Learner'};
     if(ROLE==='admin')return adminDash();
     if(ROLE==='faculty')return facultyDash();
+    const p=PROFILE[ROLE]||{name:'Learner'};
     return `
     <h2 class="hgreet">${greet()}, <span>${p.name.split(' ')[0]}</span> 👋</h2>
-    <p class="hsub">You're on a 12-day streak. 2 assignments due this week — let's keep the momentum going.</p>
-    <div class="grid g4" style="margin-bottom:18px">
-      ${stat('📚','6','Active Courses','#0b5cff22','#0b5cff','+2 new')}
+    <p class="hsub">You're on a 12-day streak. 2 assignments due this week — keep the momentum going.</p>
+    <div class="grid g4" style="margin-bottom:16px">
+      ${stat('📚','6','Active Courses','#0b5cff22','#0b5cff','+2')}
       ${stat('⏱️','47h','Learning Time','#00c2a822','#00c2a8','+6h')}
-      ${stat('🔥','12','Day Streak','#f59e0b22','#b45309','best:18')}
-      ${stat('⭐','2,840','XP Points','#6d28d922','#6d28d9','Lv.14')}
+      ${stat('🔥','12','Day Streak','#f59e0b22','#b45309','best 18')}
+      ${stat('⭐','2,840','XP · Lv.14','#6d28d922','#6d28d9','+320')}
     </div>
     <div class="grid g2">
       <div class="panel">
-        <div class="ph"><h3>Continue Learning</h3><a onclick="goView('courses')">View all</a></div>
-        <div class="grid g3">${COURSES.slice(0,3).map(courseCard).join('')}</div>
+        <div class="ph"><h3>📈 Learning Hours — last 7 weeks</h3><a onclick="goView('results')">Full analytics</a></div>
+        ${lineChart([18,24,21,30,27,34,40],['W1','W2','W3','W4','W5','W6','W7'],'#0b5cff','h')}
       </div>
       <div class="panel ai">
         <h3>✨ AI Study Assistant</h3>
-        <div class="chatbox" id="dashai">Hi Aarav! I noticed your <b>Cloud Computing</b> progress slowed. Want a 15-min catch-up plan for today?</div>
+        <div class="chatbox" id="dashai">Hi Aarav! Your <b>Cloud Computing</b> progress slowed. Want a 15-min catch-up plan for today?</div>
         <div class="qin"><input placeholder="Ask anything…" onkeydown="if(event.key==='Enter')askAI(this.value,'dashai')"><button onclick="askAI(this.previousElementSibling.value,'dashai')">Ask</button></div>
-        <div class="sg"><span onclick="askAI('Make me a study plan','dashai')">📅 Study plan</span><span onclick="askAI('Explain Big-O','dashai')">🧠 Explain a topic</span><span onclick="askAI('Quiz me','dashai')">❓ Quiz me</span></div>
+        <div class="sg"><span onclick="askAI('Make me a study plan','dashai')">📅 Study plan</span><span onclick="askAI('Explain Big-O','dashai')">🧠 Explain</span><span onclick="askAI('Quiz me','dashai')">❓ Quiz</span></div>
       </div>
     </div>
-    <div class="grid g2" style="margin-top:18px">
-      <div class="panel">
-        <div class="ph"><h3>Upcoming Deadlines</h3><a onclick="goView('assignments')">All</a></div>
-        <div class="list">
-          ${dl('📝','DBMS — ER Diagram Lab','Due tomorrow, 11:59 PM','#ef444422')}
-          ${dl('🎥','AI & ML — Live Lecture','Today, 3:00 PM','#0b5cff22')}
-          ${dl('📄','Cyber Security — Case Study','In 3 days','#f59e0b22')}
-          ${dl('🧪','IoT — Sensor Project','Next Monday','#16a34a22')}
-        </div>
-      </div>
-      <div class="panel" style="text-align:center">
-        <div class="ph" style="justify-content:center"><h3>Weekly Goal</h3></div>
-        <div class="ring" style="--p:76;position:relative"><b>76%</b></div>
-        <p class="hsub" style="margin-top:14px">7.6 of 10 hours completed this week</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="panel" style="text-align:center"><div class="ph" style="justify-content:center"><h3>Weekly Goal</h3></div>
+        <div class="ring" data-p="76"><b>0%</b></div><p class="hsub" style="margin:12px 0 0">7.6 / 10 hours this week</p>
         <div class="streak">${['M','T','W','T','F','S','S'].map((d,i)=>`<i class="${i<5?'on':''}">${d}</i>`).join('')}</div>
       </div>
+      <div class="panel"><div class="ph"><h3>⏰ Deadlines</h3><a onclick="goView('assignments')">All</a></div><div class="list">
+        ${dl('📝','DBMS — ER Diagram Lab','Due tomorrow','#ef444422')}
+        ${dl('🎥','AI & ML — Live Lecture','Today, 3 PM','#0b5cff22')}
+        ${dl('📄','Cyber Security — Case Study','In 3 days','#f59e0b22')}
+      </div></div>
+      <div class="panel"><div class="ph"><h3>🏅 Leaderboard</h3><a onclick="goView('achievements')">Rank</a></div>${leaderboard()}</div>
     </div>
-    <div class="panel" style="margin-top:18px">
-      <div class="ph"><h3>📢 Announcements</h3></div>
-      ${ann('AK','Semester Project Submissions Open','Upload your capstone projects via the Resources tab before Dec 20. Early submissions get bonus review slots.','2h ago')}
-      ${ann('ST','New Elective: Generative AI','Enrollment for the Generative AI elective opens Monday. Limited to 60 seats.','1d ago')}
+    <div class="panel" style="margin-top:16px">
+      <div class="ph"><h3>Continue Learning</h3><a onclick="goView('courses')">View all</a></div>
+      <div class="grid g3">${COURSES.slice(0,3).map(courseCard).join('')}</div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="ph"><h3>📢 Announcements</h3></div>
+      ${ann('AK','Semester Project Submissions Open','Upload capstone projects via Resources before Dec 20. Early submissions get bonus review slots.','2h ago')}
+      ${ann('ST','New Elective: Generative AI','Enrollment opens Monday — limited to 60 seats.','1d ago')}
+    </div>`;
+  },
+
+  results(){
+    return `<h2 class="hgreet">Results & <span>Analytics</span></h2>
+    <p class="hsub">Deep-dive into your performance, outcomes and trends · CGPA 8.6</p>
+    <div class="grid g4" style="margin-bottom:16px">
+      ${stat('🎓','8.6','CGPA','#0b5cff22','#0b5cff','+0.3')}
+      ${stat('📈','84%','Avg Score','#16a34a22','#16a34a','+6%')}
+      ${stat('✅','94%','Attendance','#00c2a822','#00c2a8')}
+      ${stat('🎯','Top 8%','Class Rank','#6d28d922','#6d28d9','↑4')}
+    </div>
+    <div class="grid g2e">
+      <div class="panel"><div class="ph"><h3>📊 Score Trend</h3><div class="seg"><button class="on" onclick="segScore(this,0)">Score</button><button onclick="segScore(this,1)">Attendance</button></div></div>
+        <div id="scoretrend">${lineChart([74,78,72,81,84,88,86],['Aug','Sep','Oct','Nov','Dec','Jan','Feb'],'#16a34a','%')}</div>
+      </div>
+      <div class="panel"><div class="ph"><h3>🧭 Skill Competency</h3></div>
+        ${radar([88,72,80,65,90,76],['DSA','Cloud','DBMS','DevOps','AI/ML','Security'])}
+      </div>
+    </div>
+    <div class="grid g2e" style="margin-top:16px">
+      <div class="panel"><div class="ph"><h3>📚 Subject-wise Performance</h3></div>
+        ${[['Data Structures',92,'A'],['Database Mgmt',88,'A'],['AI & ML',84,'A-'],['Cyber Security',79,'B+'],['Cloud Computing',71,'B'],['IoT Systems',90,'A']].map(x=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><b style="font-size:13px">${x[0]}</b><span><span class="pill in">${x[2]}</span> <b>${x[1]}%</b></span></div><div class="prog"><i data-w="${x[1]}" style="width:0"></i></div></div>`).join('')}
+      </div>
+      <div class="panel"><div class="ph"><h3>🎯 Grade Distribution</h3></div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+          ${donut([{v:3,c:'#16a34a',l:'A grade'},{v:1,c:'#0b5cff',l:'A- grade'},{v:1,c:'#f59e0b',l:'B+ grade'},{v:1,c:'#ef4444',l:'B grade'}])}
+          <div class="legend" style="flex-direction:column;gap:8px">
+            <span><i style="background:#16a34a"></i> A — 3 subjects</span>
+            <span><i style="background:#0b5cff"></i> A- — 1 subject</span>
+            <span><i style="background:#f59e0b"></i> B+ — 1 subject</span>
+            <span><i style="background:#ef4444"></i> B — 1 subject</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="ph"><h3>🧠 AI Insight</h3></div>
+      <p class="hsub" style="margin:0;line-height:1.7">Your strongest area is <b style="color:var(--ink)">AI/ML (90%)</b> and <b style="color:var(--ink)">DSA (88%)</b>. <b style="color:var(--ink)">DevOps (65%)</b> is pulling your competency down — a focused 3-hour revision on CI/CD pipelines could lift your class rank into the top 5%. You've improved <b style="color:var(--ok)">+12%</b> over the last 7 weeks. 🚀</p>
     </div>`;
   },
 
   courses(){
     return `<h2 class="hgreet">My <span>Courses</span></h2>
     <p class="hsub">${ROLE==='faculty'?'Courses you teach this semester':'Your enrolled courses this semester'}</p>
-    <div class="grid g4" style="margin-bottom:18px">
+    <div class="grid g4" style="margin-bottom:16px">
       ${stat('📚',COURSES.length,'Enrolled','#0b5cff22','#0b5cff')}
       ${stat('✅','2','Completed','#16a34a22','#16a34a')}
       ${stat('⏳','4','In Progress','#f59e0b22','#b45309')}
@@ -422,10 +538,10 @@ const VIEWS={
 
   live(){
     return `<h2 class="hgreet">Live <span>Classes</span></h2><p class="hsub">Join scheduled sessions or watch recordings</p>
-    <div class="panel" style="background:linear-gradient(135deg,#0b1437,#241a5e);color:#fff;margin-bottom:18px">
+    <div class="panel" style="background:linear-gradient(135deg,#0b1437,#241a5e);color:#fff;margin-bottom:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
         <div><span class="pill" style="background:#ef4444;color:#fff">● LIVE NOW</span>
-        <h3 style="color:#fff;margin:10px 0 2px">Artificial Intelligence & ML — Neural Networks</h3>
+        <h3 style="color:#fff;margin:10px 0 2px">AI & ML — Neural Networks</h3>
         <p style="opacity:.85;margin:0">Dr. P. Kumbharkar · 248 attending · started 12 min ago</p></div>
         <button class="btn" style="width:auto;padding:14px 28px" onclick="alert('Launching live classroom… (demo)')">🎥 Join Now</button>
       </div>
@@ -435,53 +551,31 @@ const VIEWS={
       ${dl('🎥','DBMS — Normalization','5:30 PM · Dr. S. Thomas','#f59e0b22')}
       ${dl('🎥','Cloud — Kubernetes Basics','7:00 PM · Prof. R. Mehta','#6d28d922')}
     </div></div>
-    <div class="panel" style="margin-top:18px"><div class="ph"><h3>📼 Recent Recordings</h3><a>Library</a></div>
-    <div class="grid g3">${COURSES.slice(0,3).map(x=>`<div class="course"><div class="cover" style="background:${x.c};height:90px"><b>▶ ${x.t}</b></div><div class="body"><div class="meta">⏱️ 1h 24m · watched</div></div></div>`).join('')}</div></div>`;
+    <div class="panel" style="margin-top:16px"><div class="ph"><h3>📼 Recent Recordings</h3></div>
+    <div class="grid g3">${COURSES.slice(0,3).map(x=>`<div class="course"><div class="cover" style="background:${x.c};height:88px"><b>▶ ${x.t}</b></div><div class="body"><div class="meta">⏱️ 1h 24m · watched</div></div></div>`).join('')}</div></div>`;
   },
 
   assignments(){
-    const rows=[
-      ['ER Diagram Lab','DBMS','Dec 2','bd','Due Tomorrow'],
-      ['Neural Net from Scratch','AI & ML','Dec 5','wa','In Progress'],
-      ['Threat Modeling Case Study','Cyber Security','Dec 4','wa','Pending'],
-      ['Sorting Visualizer','DSA','Nov 28','ok','Submitted'],
-      ['Sensor Data Pipeline','IoT','Dec 9','in','Not Started'],
-      ['Docker Compose Task','Cloud','Nov 25','ok','Graded · 9/10']
-    ];
+    const rows=[['ER Diagram Lab','DBMS','Dec 2','bd','Due Tomorrow'],['Neural Net from Scratch','AI & ML','Dec 5','wa','In Progress'],['Threat Modeling Case Study','Cyber Security','Dec 4','wa','Pending'],['Sorting Visualizer','DSA','Nov 28','ok','Submitted'],['Sensor Data Pipeline','IoT','Dec 9','in','Not Started'],['Docker Compose Task','Cloud','Nov 25','ok','Graded · 9/10']];
     const head=ROLE==='faculty'?'Grade Centre':'Assignments';
-    return `<h2 class="hgreet">${head.split(' ')[0]} <span>${head.split(' ')[1]||''}</span></h2>
-    <p class="hsub">${ROLE==='faculty'?'Review and grade student submissions':'Track your submissions and deadlines'}</p>
-    <div class="panel"><table><thead><tr><th>Assignment</th><th>Course</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td><td style="text-align:right"><button class="pill in" style="cursor:pointer" onclick="alert('Opening: ${r[0]}')">${ROLE==='faculty'?'Review':'Open'} →</button></td></tr>`).join('')}
-    </tbody></table></div>`;
-  },
-
-  grades(){
-    const g=[['Data Structures & Algorithms',92,'A'],['Database Management',88,'A'],['Cyber Security',79,'B+'],['AI & Machine Learning',84,'A-'],['Cloud Computing',71,'B'],['IoT Systems',90,'A']];
-    return `<h2 class="hgreet">My <span>Grades</span></h2><p class="hsub">Current semester performance · CGPA 8.6</p>
-    <div class="grid g4" style="margin-bottom:18px">
-      ${stat('🎓','8.6','CGPA','#0b5cff22','#0b5cff','+0.3')}
-      ${stat('📈','84%','Avg Score','#16a34a22','#16a34a')}
-      ${stat('🏅','3','A Grades','#f59e0b22','#b45309')}
-      ${stat('📚','22','Credits','#6d28d922','#6d28d9')}
-    </div>
-    <div class="panel"><div class="ph"><h3>Subject-wise Performance</h3></div>
-    ${g.map(x=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="font-size:14px">${x[0]}</b><span><span class="pill in">${x[2]}</span> <b>${x[1]}%</b></span></div><div class="prog"><i style="width:${x[1]}%"></i></div></div>`).join('')}
-    </div>`;
+    return `<h2 class="hgreet">${head}</h2><p class="hsub">${ROLE==='faculty'?'Review and grade student submissions':'Track your submissions and deadlines'}</p>
+    <div class="panel"><div class="tw"><table><thead><tr><th>Assignment</th><th>Course</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[3]}">${r[4]}</span></td><td style="text-align:right"><span class="pill in" onclick="alert('Opening: ${r[0]}')">${ROLE==='faculty'?'Review':'Open'} →</span></td></tr>`).join('')}
+    </tbody></table></div></div>`;
   },
 
   assistant(){
     return `<h2 class="hgreet">AI <span>Study Assistant</span></h2><p class="hsub">Your 24/7 learning companion — ask, learn, revise</p>
     <div class="panel ai">
-      <div class="chatbox" id="bigai" style="min-height:220px;display:flex;flex-direction:column;gap:10px">
-        <div><b>✨ Assistant:</b> Hi! I'm your ADYPU AI tutor. I can explain concepts, generate quizzes, summarize lessons, build study plans and more. What are we learning today?</div>
+      <div class="chatbox" id="bigai" style="min-height:230px;display:flex;flex-direction:column;gap:10px">
+        <div><b>✨ Assistant:</b> Hi! I'm your ADYPU AI tutor. I can explain concepts, generate quizzes, summarize lessons and build study plans. What are we learning today?</div>
       </div>
       <div class="qin"><input id="aiin" placeholder="Ask about any topic…" onkeydown="if(event.key==='Enter')askAI(this.value,'bigai',true)"><button onclick="askAI(document.getElementById('aiin').value,'bigai',true)">Send</button></div>
       <div class="sg">
         <span onclick="askAI('Explain recursion with an example','bigai',true)">🧠 Explain recursion</span>
         <span onclick="askAI('Generate a 5-question quiz on DBMS','bigai',true)">❓ DBMS quiz</span>
-        <span onclick="askAI('Summarize todays AI lecture','bigai',true)">📝 Summarize lecture</span>
-        <span onclick="askAI('Build me a revision plan for finals','bigai',true)">📅 Revision plan</span>
+        <span onclick="askAI('Summarize todays AI lecture','bigai',true)">📝 Summarize</span>
+        <span onclick="askAI('Build me a revision plan','bigai',true)">📅 Revision plan</span>
       </div>
     </div>`;
   },
@@ -489,15 +583,14 @@ const VIEWS={
   calendar(){
     const days=Array.from({length:35},(_,i)=>i-2);const has=[3,7,12,15,18,22,25,28];
     return `<h2 class="hgreet">My <span>Calendar</span></h2><p class="hsub">December 2026 · 8 events this month</p>
-    <div class="grid g2"><div class="panel">
-      <div class="ph"><h3>December 2026</h3></div>
+    <div class="grid g2"><div class="panel"><div class="ph"><h3>December 2026</h3></div>
       <div class="cal">${['S','M','T','W','T','F','S'].map(d=>`<div class="dh">${d}</div>`).join('')}
       ${days.map(d=>d<1||d>31?'<div class="d" style="opacity:.2"></div>':`<div class="d ${d===1?'today':''} ${has.includes(d)?'has':''}">${d}</div>`).join('')}</div>
     </div>
     <div class="panel"><div class="ph"><h3>Upcoming</h3></div><div class="list">
-      ${dl('🎥','Live: Neural Networks','Dec 1 · 3:00 PM','#0b5cff22')}
+      ${dl('🎥','Live: Neural Networks','Dec 1 · 3 PM','#0b5cff22')}
       ${dl('📝','DBMS Lab Due','Dec 2 · 11:59 PM','#ef444422')}
-      ${dl('🧪','IoT Project Review','Dec 9 · 10:00 AM','#16a34a22')}
+      ${dl('🧪','IoT Project Review','Dec 9 · 10 AM','#16a34a22')}
       ${dl('🎓','Semester Exams Begin','Dec 15','#6d28d922')}
     </div></div></div>`;
   },
@@ -505,7 +598,10 @@ const VIEWS={
   achievements(){
     const a=[['🔥','12-Day Streak','Consistency',1],['🎯','First A Grade','DSA',1],['🚀','Fast Learner','5 lessons/day',1],['🧠','Quiz Master','90%+ score',1],['🌙','Night Owl','Late study',1],['💯','Perfect Week','7/7 goals',0],['👑','Top 10%','Leaderboard',0],['🏆','Course Complete','DBMS',0]];
     return `<h2 class="hgreet">My <span>Achievements</span></h2><p class="hsub">Level 14 · 2,840 XP · 5 of 8 badges unlocked</p>
-    <div class="panel" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Level 14 → 15</b><span class="muted">2,840 / 3,000 XP</span></div><div class="prog"><i style="width:94%"></i></div></div>
+    <div class="grid g2e" style="margin-bottom:16px">
+      <div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Level 14 → 15</b><span class="muted">2,840 / 3,000 XP</span></div><div class="prog"><i data-w="94" style="width:0"></i></div><p class="hsub" style="margin:12px 0 0">160 XP to next level — finish one more lesson today!</p></div>
+      <div class="panel"><div class="ph"><h3>🏅 Class Leaderboard</h3></div>${leaderboard()}</div>
+    </div>
     <div class="panel"><div class="ph"><h3>Badge Collection</h3></div>
     <div class="badgewall">${a.map(x=>`<div class="ach ${x[3]?'':'lock'}"><div class="em">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div></div>`;
   },
@@ -514,38 +610,45 @@ const VIEWS={
     const f=[['📄','DSA Complete Notes.pdf','4.2 MB','PDF'],['🎞️','AI Lecture Slides.pptx','12 MB','PPT'],['📊','DBMS Lab Manual.xlsx','800 KB','XLS'],['🎥','Kubernetes Demo.mp4','240 MB','VIDEO'],['📦','IoT Starter Code.zip','3.1 MB','ZIP'],['📄','Cyber Security Playbook.pdf','6.8 MB','PDF']];
     return `<h2 class="hgreet">${ROLE==='faculty'?'Content Library':'Resources'}</h2><p class="hsub">Lecture notes, slides, datasets and reference material</p>
     <div class="panel"><div class="ph"><h3>Shared Files</h3>${ROLE==='faculty'?'<a onclick="alert(\'Upload dialog (demo)\')">⬆ Upload</a>':''}</div><div class="list">
-    ${f.map(x=>`<div class="li"><div class="badge" style="background:#0b5cff18">${x[0]}</div><div class="tx"><b>${x[1]}</b><small>${x[3]} · ${x[2]}</small></div><button class="pill in" style="cursor:pointer" onclick="alert('Downloading ${x[1]} (demo)')">Download</button></div>`).join('')}
+    ${f.map(x=>`<div class="li"><div class="badge" style="background:#0b5cff18">${x[0]}</div><div class="tx"><b>${x[1]}</b><small>${x[3]} · ${x[2]}</small></div><span class="pill in" onclick="alert('Downloading ${x[1]} (demo)')">Download</span></div>`).join('')}
     </div></div>`;
   },
 
   students(){
     const s=[['Aarav Sharma','B.Tech CSE','92%','ok'],['Isha Patel','B.Tech AI','88%','ok'],['Rohan Mehta','B.Tech CSE','64%','wa'],['Sara Khan','B.Tech IT','79%','ok'],['Dev Joshi','B.Tech CSE','41%','bd'],['Neha Rao','B.Tech AI','95%','ok']];
     return `<h2 class="hgreet">${ROLE==='admin'?'Users':'My Students'}</h2><p class="hsub">${ROLE==='admin'?'18,420 total users across the platform':'Students enrolled in your courses'}</p>
-    <div class="grid g4" style="margin-bottom:18px">
-      ${stat('👥','248','Students','#0b5cff22','#0b5cff')}
-      ${stat('🟢','214','Active','#16a34a22','#16a34a')}
-      ${stat('⚠️','18','At Risk','#ef444422','#ef4444')}
-      ${stat('📈','81%','Avg Engagement','#6d28d922','#6d28d9')}
+    <div class="grid g4" style="margin-bottom:16px">
+      ${stat('👥','248','Students','#0b5cff22','#0b5cff')}${stat('🟢','214','Active','#16a34a22','#16a34a')}
+      ${stat('⚠️','18','At Risk','#ef444422','#ef4444')}${stat('📈','81%','Engagement','#6d28d922','#6d28d9')}
     </div>
-    <div class="panel"><table><thead><tr><th>Student</th><th>Program</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody>
-    ${s.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="pill ${x[3]}">${x[3]==='ok'?'On Track':x[3]==='wa'?'Watch':'At Risk'}</span></td><td style="text-align:right"><button class="pill in" style="cursor:pointer" onclick="alert('Opening profile: ${x[0]}')">View</button></td></tr>`).join('')}
-    </tbody></table></div>`;
+    <div class="panel"><div class="tw"><table><thead><tr><th>Student</th><th>Program</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody>
+    ${s.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="pill ${x[3]}">${x[3]==='ok'?'On Track':x[3]==='wa'?'Watch':'At Risk'}</span></td><td style="text-align:right"><span class="pill in" onclick="alert('Opening profile: ${x[0]}')">View</span></td></tr>`).join('')}
+    </tbody></table></div></div>`;
   },
 
   analytics(){
     return `<h2 class="hgreet">Learning <span>Analytics</span></h2><p class="hsub">Platform-wide engagement and performance insights</p>
-    <div class="grid g4" style="margin-bottom:18px">
-      ${stat('👥','18,420','Total Learners','#0b5cff22','#0b5cff','+1,240')}
-      ${stat('📚','124','Active Courses','#00c2a822','#00c2a8','+8')}
-      ${stat('🎥','96%','Attendance','#16a34a22','#16a34a','+3%')}
-      ${stat('🎓','89%','Completion','#6d28d922','#6d28d9','+5%')}
+    <div class="grid g4" style="margin-bottom:16px">
+      ${stat('👥','18,420','Learners','#0b5cff22','#0b5cff','+1,240')}${stat('📚','124','Active Courses','#00c2a822','#00c2a8','+8')}
+      ${stat('🎥','96%','Attendance','#16a34a22','#16a34a','+3%')}${stat('🎓','89%','Completion','#6d28d922','#6d28d9','+5%')}
     </div>
-    <div class="grid g2"><div class="panel"><div class="ph"><h3>Weekly Active Users</h3></div>${bars([62,70,58,85,92,74,88])}</div>
-    <div class="panel"><div class="ph"><h3>Top Courses</h3></div><div class="list">
-    ${dl('🥇','Data Structures & Algorithms','3,240 learners · 94% rating','#f59e0b22')}
-    ${dl('🥈','AI & Machine Learning','2,880 learners · 91% rating','#0b5cff22')}
-    ${dl('🥉','Cloud Computing','2,110 learners · 88% rating','#00c2a822')}
-    </div></div></div>`;
+    <div class="grid g2e">
+      <div class="panel"><div class="ph"><h3>📈 Weekly Active Users</h3></div>${lineChart([12.1,13.4,12.8,15.2,16.9,15.5,18.4],['W1','W2','W3','W4','W5','W6','W7'],'#0b5cff','k')}</div>
+      <div class="panel"><div class="ph"><h3>📊 Enrollments by School</h3></div>${barChart([640,420,380,290,210],['Eng','Mgmt','Design','Law','Science'],'')}</div>
+    </div>
+    <div class="grid g2e" style="margin-top:16px">
+      <div class="panel"><div class="ph"><h3>🎯 Completion by Program</h3></div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+        ${donut([{v:94,c:'#16a34a',l:'B.Tech'},{v:88,c:'#0b5cff',l:'MBA'},{v:81,c:'#6d28d9',l:'BCA'},{v:76,c:'#f59e0b',l:'MCA'}])}
+        <div class="legend" style="flex-direction:column;gap:8px"><span><i style="background:#16a34a"></i> B.Tech 94%</span><span><i style="background:#0b5cff"></i> MBA 88%</span><span><i style="background:#6d28d9"></i> BCA 81%</span><span><i style="background:#f59e0b"></i> MCA 76%</span></div></div>
+      </div>
+      <div class="panel"><div class="ph"><h3>🏆 Top Courses</h3></div><div class="list">
+        ${dl('🥇','Data Structures & Algorithms','3,240 learners · 94% rating','#f59e0b22')}
+        ${dl('🥈','AI & Machine Learning','2,880 learners · 91% rating','#0b5cff22')}
+        ${dl('🥉','Cloud Computing','2,110 learners · 88% rating','#00c2a822')}
+        ${dl('4️⃣','Cyber Security Essentials','1,760 learners · 87% rating','#6d28d922')}
+      </div></div>
+    </div>`;
   },
 
   reports(){
@@ -562,59 +665,54 @@ const VIEWS={
 
   settings(){
     return `<h2 class="hgreet">Platform <span>Settings</span></h2><p class="hsub">Configure the ADYPU Online experience</p>
-    <div class="grid g2"><div class="panel"><div class="ph"><h3>General</h3></div>
-    ${setRow('Institution Name','Ajeenkya D Y Patil University')}
-    ${setRow('Academic Year','2026-27')}
-    ${setRow('Default Language','English')}
-    ${setRow('Microsoft SSO','Enabled')}
-    ${setRow('Guest Access','Enabled')}
+    <div class="grid g2e"><div class="panel"><div class="ph"><h3>General</h3></div>
+    ${setRow('Institution','Ajeenkya D Y Patil University')}${setRow('Academic Year','2026-27')}
+    ${setRow('Default Language','English')}${setRow('Microsoft SSO','Enabled')}${setRow('Guest Access','Enabled')}
     </div>
     <div class="panel"><div class="ph"><h3>Branding</h3></div>
-    <div style="display:flex;gap:10px;margin-bottom:14px">${['#0b5cff','#6d28d9','#00c2a8','#f59e0b','#ef4444'].map(c=>`<div onclick="document.documentElement.style.setProperty('--brand','${c}')" style="width:40px;height:40px;border-radius:10px;background:${c};cursor:pointer;border:2px solid var(--line)"></div>`).join('')}</div>
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">${['#0b5cff','#6d28d9','#00c2a8','#f59e0b','#ef4444','#16a34a'].map(c=>`<div onclick="document.documentElement.style.setProperty('--brand','${c}')" style="width:40px;height:40px;border-radius:10px;background:${c};cursor:pointer;border:2px solid var(--line)"></div>`).join('')}</div>
     <p class="hsub">Click a swatch to re-theme the platform instantly.</p>
     <button class="btn" style="margin-top:10px" onclick="alert('Settings saved (demo)')">Save Changes</button>
     </div></div>`;
   }
 };
 
-/* faculty & admin dashboards */
 function facultyDash(){
   return `<h2 class="hgreet">${greet()}, <span>Dr. Kathole</span> 👋</h2>
-  <p class="hsub">You have 2 live classes today and 34 submissions awaiting review.</p>
-  <div class="grid g4" style="margin-bottom:18px">
-    ${stat('📚','5','Courses Teaching','#0b5cff22','#0b5cff')}
-    ${stat('👥','248','Students','#00c2a822','#00c2a8')}
-    ${stat('📝','34','To Grade','#f59e0b22','#b45309')}
-    ${stat('⭐','4.8','Avg Rating','#6d28d922','#6d28d9')}
+  <p class="hsub">2 live classes today and 34 submissions awaiting review.</p>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${stat('📚','5','Courses','#0b5cff22','#0b5cff')}${stat('👥','248','Students','#00c2a822','#00c2a8')}
+    ${stat('📝','34','To Grade','#f59e0b22','#b45309')}${stat('⭐','4.8','Avg Rating','#6d28d922','#6d28d9')}
   </div>
   <div class="grid g2">
+    <div class="panel"><div class="ph"><h3>📈 Class Engagement — 7 weeks</h3><a onclick="goView('analytics')">Analytics</a></div>${lineChart([68,72,70,78,81,79,84],['W1','W2','W3','W4','W5','W6','W7'],'#6d28d9','%')}</div>
+    <div class="panel" style="text-align:center"><div class="ph" style="justify-content:center"><h3>Avg Score</h3></div><div class="ring" data-p="81"><b>0%</b></div><p class="hsub" style="margin:12px 0 0">Across 5 courses</p></div>
+  </div>
+  <div class="grid g2e" style="margin-top:16px">
     <div class="panel"><div class="ph"><h3>Submissions to Review</h3><a onclick="goView('assignments')">All</a></div><div class="list">
     ${dl('📝','ER Diagram Lab — 12 new','DBMS · 2h ago','#ef444422')}
     ${dl('📝','Neural Net Task — 8 new','AI & ML · 5h ago','#0b5cff22')}
     ${dl('📝','Threat Model — 14 new','Cyber Sec · 1d ago','#f59e0b22')}
     </div></div>
-    <div class="panel" style="text-align:center"><div class="ph" style="justify-content:center"><h3>Class Engagement</h3></div>
-    <div class="ring" style="--p:81;position:relative"><b>81%</b></div><p class="hsub" style="margin-top:14px">Average engagement this week</p></div>
-  </div>
-  <div class="panel" style="margin-top:18px"><div class="ph"><h3>Your Courses</h3></div><div class="grid g3">${COURSES.slice(0,3).map(courseCard).join('')}</div></div>`;
+    <div class="panel"><div class="ph"><h3>📊 Grade Spread (DBMS)</h3></div>${barChart([4,11,18,9,3],['A','B','C','D','F'],'')}</div>
+  </div>`;
 }
 function adminDash(){
-  return `<h2 class="hgreet">Platform <span>Overview</span></h2>
-  <p class="hsub">Everything running smoothly · 214 users online now.</p>
-  <div class="grid g4" style="margin-bottom:18px">
-    ${stat('👥','18,420','Total Users','#0b5cff22','#0b5cff','+1.2k')}
-    ${stat('📚','124','Courses','#00c2a822','#00c2a8','+8')}
-    ${stat('🎥','96%','Uptime','#16a34a22','#16a34a')}
-    ${stat('🎓','89%','Completion','#6d28d922','#6d28d9','+5%')}
+  return `<h2 class="hgreet">Platform <span>Overview</span></h2><p class="hsub">Everything running smoothly · 214 users online now.</p>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${stat('👥','18,420','Total Users','#0b5cff22','#0b5cff','+1.2k')}${stat('📚','124','Courses','#00c2a822','#00c2a8','+8')}
+    ${stat('🎥','99.9%','Uptime','#16a34a22','#16a34a')}${stat('🎓','89%','Completion','#6d28d922','#6d28d9','+5%')}
   </div>
   <div class="grid g2">
-    <div class="panel"><div class="ph"><h3>Weekly Active Users</h3></div>${bars([62,70,58,85,92,74,88])}</div>
+    <div class="panel"><div class="ph"><h3>📈 Daily Active Users</h3><a onclick="goView('analytics')">Full analytics</a></div>${lineChart([9.2,11.4,10.8,13.1,12.6,14.9,15.8],['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],'#0b5cff','k')}</div>
     <div class="panel"><div class="ph"><h3>System Health</h3></div><div class="list">
-    ${dl('🟢','LMS Core','Operational','#16a34a22')}
-    ${dl('🟢','Live Streaming','Operational','#16a34a22')}
-    ${dl('🟢','AI Assistant','Operational','#16a34a22')}
-    ${dl('🟡','Payment Gateway','Degraded · investigating','#f59e0b22')}
+    ${dl('🟢','LMS Core','Operational','#16a34a22')}${dl('🟢','Live Streaming','Operational','#16a34a22')}
+    ${dl('🟢','AI Assistant','Operational','#16a34a22')}${dl('🟡','Payment Gateway','Degraded','#f59e0b22')}
     </div></div>
+  </div>
+  <div class="grid g2e" style="margin-top:16px">
+    <div class="panel"><div class="ph"><h3>📊 Enrollments by School</h3></div>${barChart([640,420,380,290,210],['Eng','Mgmt','Design','Law','Sci'],'')}</div>
+    <div class="panel"><div class="ph"><h3>🎯 Completion by Program</h3></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center">${donut([{v:94,c:'#16a34a',l:'B.Tech'},{v:88,c:'#0b5cff',l:'MBA'},{v:81,c:'#6d28d9',l:'BCA'},{v:76,c:'#f59e0b',l:'MCA'}])}<div class="legend" style="flex-direction:column;gap:7px"><span><i style="background:#16a34a"></i> B.Tech 94%</span><span><i style="background:#0b5cff"></i> MBA 88%</span><span><i style="background:#6d28d9"></i> BCA 81%</span><span><i style="background:#f59e0b"></i> MCA 76%</span></div></div></div>
   </div>`;
 }
 
@@ -622,34 +720,46 @@ function adminDash(){
 function stat(ic,v,l,bg,co,tr){return `<div class="panel stat"><div class="ic" style="background:${bg};color:${co}">${ic}</div>${tr?`<span class="tr">${tr}</span>`:''}<b>${v}</b><small>${l}</small></div>`;}
 function dl(ic,t,s,bg){return `<div class="li"><div class="badge" style="background:${bg}">${ic}</div><div class="tx"><b>${t}</b><small>${s}</small></div></div>`;}
 function ann(av,t,p,tm){return `<div class="announce"><div class="av">${av}</div><div><b>${t}</b><p>${p}</p><small>${tm}</small></div></div>`;}
-function bars(d){const mx=Math.max(...d),dd=['M','T','W','T','F','S','S'];return `<div style="display:flex;align-items:flex-end;gap:10px;height:160px;padding-top:10px">${d.map((v,i)=>`<div style="flex:1;text-align:center"><div style="height:${v/mx*130}px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--brand),var(--brand-2));transition:height .6s"></div><small style="color:var(--muted);font-size:11px">${dd[i]}</small></div>`).join('')}</div>`;}
-function rep(ic,t,d){return `<div class="panel" style="cursor:pointer" onclick="alert('Generating: ${t} (demo export)')"><div style="font-size:30px">${ic}</div><h3 style="margin:10px 0 4px">${t}</h3><p class="hsub" style="margin:0">${d}</p><div style="margin-top:12px"><span class="pill in">Generate ↓</span></div></div>`;}
-function setRow(k,v){return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><b style="font-size:14px">${k}</b><span class="muted">${v}</span></div>`;}
+function rep(ic,t,d){return `<div class="panel" style="cursor:pointer" onclick="alert('Generating: ${t} (demo export)')"><div style="font-size:28px">${ic}</div><h3 style="margin:10px 0 4px">${t}</h3><p class="hsub" style="margin:0">${d}</p><div style="margin-top:12px"><span class="pill in">Generate ↓</span></div></div>`;}
+function setRow(k,v){return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px"><b style="font-size:14px">${k}</b><span class="muted" style="text-align:right">${v}</span></div>`;}
+function leaderboard(){
+  const d=[['Neha Rao',3120,'g'],['Aarav Sharma',2840,'s'],['Isha Patel',2610,'b'],['Sara Khan',2280,'n'],['Dev Joshi',1990,'n']];
+  return `<div class="list lb">${d.map((x,i)=>`<div class="li"><div class="rk ${x[2]}">${i+1}</div><div class="tx"><b>${x[0]}${x[0]==='Aarav Sharma'?' <span class="pill in" style="cursor:default">You</span>':''}</b><small>${x[1].toLocaleString()} XP</small></div></div>`).join('')}</div>`;
+}
+
+/* interactive segment toggle on results */
+function segScore(btn,which){
+  btn.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const box=document.getElementById('scoretrend');
+  box.innerHTML=which?lineChart([90,92,88,95,94,96,94],['Aug','Sep','Oct','Nov','Dec','Jan','Feb'],'#0b5cff','%'):lineChart([74,78,72,81,84,88,86],['Aug','Sep','Oct','Nov','Dec','Jan','Feb'],'#16a34a','%');
+}
+
+/* animate progress bars + rings on view load */
+function animate(){
+  document.querySelectorAll('.prog i[data-w]').forEach(el=>{requestAnimationFrame(()=>el.style.width=el.dataset.w+'%');});
+  document.querySelectorAll('.ring[data-p]').forEach(el=>{
+    const p=+el.dataset.p;let c=0;const b=el.querySelector('b');
+    el.style.setProperty('--p',p);const t=setInterval(()=>{c+=Math.ceil(p/28);if(c>=p){c=p;clearInterval(t);}b.textContent=c+'%';},26);
+  });
+}
 
 /* ---------------- AI (scripted demo) ---------------- */
 function askAI(q,target,big){
-  if(!q||!q.trim())return;
-  const box=document.getElementById(target);
-  if(big){box.innerHTML+=`<div style="text-align:right"><b>You:</b> ${q}</div>`;}
+  if(!q||!q.trim())return;const box=document.getElementById(target);
+  if(big)box.innerHTML+=`<div style="text-align:right"><b>You:</b> ${q}</div>`;
   const ans=aiReply(q);
-  setTimeout(()=>{
-    if(big){box.innerHTML+=`<div><b>✨ Assistant:</b> ${ans}</div>`;box.scrollTop=box.scrollHeight;}
-    else{box.innerHTML=ans;}
-    const inp=document.getElementById('aiin');if(inp)inp.value='';
-  },300);
+  setTimeout(()=>{if(big){box.innerHTML+=`<div><b>✨ Assistant:</b> ${ans}</div>`;box.scrollTop=box.scrollHeight;}else{box.innerHTML=ans;}const inp=document.getElementById('aiin');if(inp)inp.value='';},280);
 }
-function aiReply(q){
-  q=q.toLowerCase();
-  if(q.includes('recursion'))return "Recursion is when a function calls itself to solve smaller sub-problems. Example — factorial: <code>f(n)=n×f(n-1)</code>, with base case <code>f(0)=1</code>. Each call waits on the next until the base case returns, then they resolve back up the stack. 🌀";
-  if(q.includes('big-o'))return "Big-O describes how an algorithm scales. O(1)=constant, O(log n)=halving each step (binary search), O(n)=linear scan, O(n²)=nested loops. Lower is better for large inputs. 📈";
-  if(q.includes('quiz')||q.includes('dbms'))return "Quiz time! 1️⃣ What does ACID stand for? 2️⃣ Difference between 2NF and 3NF? 3️⃣ What is a foreign key? 4️⃣ When would you denormalize? 5️⃣ Define a transaction. Reply with your answers and I'll grade them. ✅";
-  if(q.includes('plan')||q.includes('revision'))return "Here's a 5-day finals plan: <b>Day 1-2</b> DSA + DBMS (your strong areas — quick revision). <b>Day 3</b> Cloud Computing (needs focus, 3h). <b>Day 4</b> Cyber Security + IoT. <b>Day 5</b> Mock tests + weak-topic review. I'll send daily reminders. 📅";
-  if(q.includes('summar'))return "Today's AI lecture covered: forward propagation, activation functions (ReLU, sigmoid), and the intuition behind backpropagation. Key takeaway: gradients flow backward to update weights and minimize loss. Want the full notes? 📝";
-  if(q.includes('catch')||q.includes('cloud'))return "Great! Your 15-min Cloud catch-up: (1) 5 min — rewatch 'Containers vs VMs', (2) 5 min — the Docker commands flashcards, (3) 5 min — a 3-question quiz. Ready when you are! 🚀";
-  return "Good question! In a full deployment I'd connect to the course content and give you a tailored answer. For this demo, try asking me to <i>explain recursion</i>, <i>generate a DBMS quiz</i>, or <i>build a revision plan</i>. ✨";
+function aiReply(q){q=q.toLowerCase();
+  if(q.includes('recursion'))return "Recursion is when a function calls itself to solve smaller sub-problems. Example — factorial: <code>f(n)=n×f(n-1)</code>, base case <code>f(0)=1</code>. Each call waits on the next until the base case returns. 🌀";
+  if(q.includes('big-o'))return "Big-O describes how an algorithm scales. O(1)=constant, O(log n)=halving (binary search), O(n)=linear, O(n²)=nested loops. Lower is better for large inputs. 📈";
+  if(q.includes('quiz')||q.includes('dbms'))return "Quiz! 1️⃣ What does ACID stand for? 2️⃣ 2NF vs 3NF? 3️⃣ What is a foreign key? 4️⃣ When denormalize? 5️⃣ Define a transaction. Reply and I'll grade them. ✅";
+  if(q.includes('plan')||q.includes('revision'))return "5-day finals plan: <b>Day 1-2</b> DSA + DBMS (quick revision). <b>Day 3</b> Cloud (focus, 3h). <b>Day 4</b> Cyber + IoT. <b>Day 5</b> Mock tests + weak topics. I'll send daily reminders. 📅";
+  if(q.includes('summar'))return "Today's AI lecture: forward propagation, activation functions (ReLU, sigmoid) and backpropagation intuition. Takeaway: gradients flow backward to update weights and cut loss. 📝";
+  if(q.includes('catch')||q.includes('cloud'))return "Your 15-min Cloud catch-up: (1) 5 min rewatch 'Containers vs VMs', (2) 5 min Docker flashcards, (3) 5 min 3-question quiz. Ready? 🚀";
+  return "Good question! In a full deployment I'd connect to your course content for a tailored answer. For this demo try: <i>explain recursion</i>, <i>DBMS quiz</i>, or <i>revision plan</i>. ✨";
 }
 
-/* auto-fill student on load */
 fill('student');
 </script>
 </body>
